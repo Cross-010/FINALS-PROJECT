@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-    public class SecurityAIController: MonoBehaviour
+    public class SecurityAI: MonoBehaviour
     {
         void Start()
         {
