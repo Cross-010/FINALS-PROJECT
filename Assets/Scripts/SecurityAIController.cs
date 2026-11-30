@@ -164,10 +164,7 @@ public class SecurityAIController: MonoBehaviour
             return;
         }
 
-        float distance = Vector3.Distance(
-            transform.position,
-            targetPlayer.position
-        );
+        float distance = Vector3.Distance(transform.position, targetPlayer.position);
 
         if (distance > loseRange)
         {
@@ -192,9 +189,7 @@ public class SecurityAIController: MonoBehaviour
 
         searchTimer -= Time.deltaTime;
 
-        bool reachedPosition =
-            !agent.pathPending &&
-            agent.remainingDistance <= stoppingDistance;
+        bool reachedPosition = !agent.pathPending && agent.remainingDistance <= stoppingDistance;
 
         if (reachedPosition || searchTimer <= 0f)
         {
@@ -212,21 +207,14 @@ public class SecurityAIController: MonoBehaviour
 
     Transform FindPlayer()
     {
-        Collider[] nearbyPlayers = Physics.OverlapSphere(
-            transform.position,
-            detectionRange,
-            playerLayer
-        );
+        Collider[] nearbyPlayers = Physics.OverlapSphere(transform.position, detectionRange, playerLayer);
 
         Transform closestPlayer = null;
         float closestDistance = detectionRange;
 
         foreach (Collider player in nearbyPlayers)
         {
-            float distance = Vector3.Distance(
-                transform.position,
-                player.transform.position
-            );
+            float distance = Vector3.Distance(transform.position, player.transform.position);
 
             if (distance < closestDistance)
             {
