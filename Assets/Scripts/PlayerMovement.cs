@@ -1,15 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
+    [Header("References")]
     public PlayerInput playerInput;
     public CameraController cameraController;
 
+    [Header("Movement Settings")]
     public float moveSpeed = 5f;
     public float sprintSpeed = 13f;
     public float jumpForce = 8f;
-    public float rotationSpeed = 120f;
 
     public bool isGrounded;
 
@@ -17,20 +19,47 @@ public class PlayerMovement : MonoBehaviour
     private InputAction jumpAction;
 
     private bool isSprinting;
-
     private Rigidbody rb;
     private Vector2 moveInput;
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
+        if (!IsOwner)
+        {
+            if (playerInput != null)
+                playerInput.enabled = false;
+
+            enabled = false;
+            return;
+        }
+
         rb = GetComponent<Rigidbody>();
+
+        if (playerInput == null)
+            playerInput = GetComponent<PlayerInput>();
+
+        if (playerInput == null || cameraController == null || rb == null)
+        {
+            Debug.LogError("PlayerMovement is missing a required reference!");
+            enabled = false;
+            return;
+        }
 
         moveAction = playerInput.actions.FindAction("Move");
         jumpAction = playerInput.actions.FindAction("Jump");
+
+        if (moveAction == null || jumpAction == null)
+        {
+            Debug.LogError("Move or Jump action was not found!");
+            enabled = false;
+        }
     }
 
     void Update()
     {
+        if (!IsOwner || moveAction == null || jumpAction == null)
+            return;
+
         moveInput = moveAction.ReadValue<Vector2>();
 
         if (Keyboard.current != null)
@@ -40,24 +69,21 @@ public class PlayerMovement : MonoBehaviour
 
         if (jumpAction.WasPressedThisFrame() && isGrounded)
         {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
+            rb.linearVelocity = new Vector3(
+                rb.linearVelocity.x,
+                jumpForce,
+                rb.linearVelocity.z
+            );
 
             isGrounded = false;
-        }
-
-        if (isSprinting)
-        {
-            Debug.Log("SPRINT PRESSED!");
         }
     }
 
     void FixedUpdate()
     {
-        Movement();
-    }
+        if (!IsOwner || rb == null || cameraController == null)
+            return;
 
-    void Movement()
-    {
         Vector3 forward = cameraController.Forward;
         Vector3 right = cameraController.Right;
 
@@ -69,27 +95,15 @@ public class PlayerMovement : MonoBehaviour
         float currentSpeed;
 
         if (isSprinting)
-        {
             currentSpeed = sprintSpeed;
-        }
         else
-        {
             currentSpeed = moveSpeed;
-        }
 
-        rb.linearVelocity = new Vector3
-        (
-            move.x * moveSpeed, rb.linearVelocity.y, move.z * moveSpeed
+        rb.linearVelocity = new Vector3(
+            move.x * currentSpeed,
+            rb.linearVelocity.y,
+            move.z * currentSpeed
         );
-
-        if (move.sqrMagnitude > 0.01f)
-        {
-            Quaternion targetRotation = Quaternion.LookRotation(move);
-
-            Quaternion smoothRotation = Quaternion.RotateTowards(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
-
-            rb.MoveRotation(smoothRotation);
-        }
     }
 
     void OnCollisionStay(Collision collision)

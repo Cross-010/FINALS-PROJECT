@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-public class PlayerInteraction : MonoBehaviour
+public class PlayerInteraction : NetworkBehaviour
 {
     public PlayerInput playerInput;
     public Camera playerCamera;
@@ -19,14 +20,23 @@ public class PlayerInteraction : MonoBehaviour
 
     private ItemController heldItem;
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
+        if (!IsOwner)
+        {
+            enabled = false;
+            return;
+        }
+
         interactAction = playerInput.actions["Interact"];
         throwAction = playerInput.actions["Throw"];
     }
 
     void Update()
     {
+        if (!IsOwner)
+            return;
+
         if (interactAction.WasPressedThisFrame())
         {
             PickUpItem();
@@ -47,20 +57,18 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, pickupDistance))
         {
-            ItemController item =
-                hit.collider.GetComponentInParent<ItemController>();
+            ItemController item = hit.collider.GetComponentInParent<ItemController>();
 
             if (item != null && !item.isHeld)
             {
                 heldItem = item;
                 heldItem.PickUp(holdPoint);
-            }
 
-            if (audioSource != null && pickupSound != null)
-            {
-                audioSource.PlayOneShot(pickupSound);
+                if (audioSource != null && pickupSound != null)
+                {
+                    audioSource.PlayOneShot(pickupSound);
+                }
             }
-       
         }
     }
 
