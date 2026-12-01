@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System.Collections;
 
 public class PlayerSpawn : NetworkBehaviour
 {
@@ -14,8 +15,19 @@ public class PlayerSpawn : NetworkBehaviour
     {
         if (IsServer)
         {
-            SpawnAtAssignedPoint();
+            StartCoroutine(WaitForSpawnManager());
         }
+    }
+
+    IEnumerator WaitForSpawnManager()
+    {
+        // Wait until Main Level and its Spawn Manager are loaded.
+        while (PlayerSpawnManager.Instance == null)
+        {
+            yield return null;
+        }
+
+        SpawnAtAssignedPoint();
     }
 
     public void SpawnAtAssignedPoint()
@@ -24,10 +36,7 @@ public class PlayerSpawn : NetworkBehaviour
             return;
 
         if (PlayerSpawnManager.Instance == null)
-        {
-            Debug.LogError("PlayerSpawnManager not found!");
             return;
-        }
 
         Transform spawnPoint =
             PlayerSpawnManager.Instance.GetSpawnPoint(OwnerClientId);
@@ -43,11 +52,18 @@ public class PlayerSpawn : NetworkBehaviour
             }
         };
 
-        ApplySpawnClientRpc(spawnPoint.position, spawnPoint.rotation, clientRpcParams);
+        ApplySpawnClientRpc(
+            spawnPoint.position,
+            spawnPoint.rotation,
+            clientRpcParams
+        );
     }
 
     [ClientRpc]
-    void ApplySpawnClientRpc(Vector3 position, Quaternion rotation, ClientRpcParams clientRpcParams = default)
+    void ApplySpawnClientRpc(
+        Vector3 position,
+        Quaternion rotation,
+        ClientRpcParams clientRpcParams = default)
     {
         if (!IsOwner)
             return;
