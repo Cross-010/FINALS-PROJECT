@@ -1,16 +1,47 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class PlayerRespawn : MonoBehaviour
+public class PlayerRespawn : NetworkBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private PlayerSpawn playerSpawn;
+
+    void Awake()
     {
-        
+        playerSpawn = GetComponent<PlayerSpawn>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void RequestRespawn()
     {
-        
+        if (IsOwner)
+        {
+            RequestRespawnServerRpc();
+        }
+    }
+
+    [ServerRpc]
+    void RequestRespawnServerRpc(ServerRpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId != OwnerClientId)
+            return;
+
+        RespawnFromServer();
+    }
+
+    public void RespawnFromServer()
+    {
+        if (!IsServer)
+            return;
+
+        if (playerSpawn == null)
+            playerSpawn = GetComponent<PlayerSpawn>();
+
+        if (playerSpawn != null)
+        {
+            playerSpawn.SpawnAtAssignedPoint();
+        }
+        else
+        {
+            Debug.LogError("PlayerSpawn component not found!");
+        }
     }
 }

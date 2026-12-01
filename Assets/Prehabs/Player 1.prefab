@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 316960834633852854}
   - component: {fileID: 7783378971399627850}
   - component: {fileID: 199934246711667354}
-  - component: {fileID: 3945937996362849063}
   m_Layer: 0
   m_Name: Headband
   m_TagString: Untagged
@@ -91,24 +90,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3945937996362849063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 930157587626803018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2458d824e0b98b4f9043207e421ba15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerColor
-  ShowTopMostFoldoutHeaderGroup: 1
-  headbandRenderer: {fileID: 199934246711667354}
-  blueMaterial: {fileID: 2100000, guid: 2355ec111b0d2af44afcb2f0adadc898, type: 2}
-  purpleMaterial: {fileID: 2100000, guid: 6e19f0f1b82e36c42bc22c9236c6c30d, type: 2}
-  greenMaterial: {fileID: 2100000, guid: 72005504c52a2b9499584d48cc2f8159, type: 2}
-  yellowMaterial: {fileID: 2100000, guid: a46187843c3b7224ca6597b0932a62eb, type: 2}
 --- !u!1 &1515653850377256634
 GameObject:
   m_ObjectHideFlags: 0
@@ -418,6 +399,9 @@ GameObject:
   - component: {fileID: 7199937322761265073}
   - component: {fileID: 6261970946411785964}
   - component: {fileID: 5144241602836964785}
+  - component: {fileID: 694959985604010724}
+  - component: {fileID: 2351470829118794758}
+  - component: {fileID: 2131981879755471845}
   m_Layer: 3
   m_Name: Player 1
   m_TagString: Player
@@ -871,3 +855,47 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &694959985604010724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6360499001981916023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfdd485297ee5d24b9d341e43ef34408, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2351470829118794758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6360499001981916023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ad386baffd9c54f9a84182b06cca9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2131981879755471845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6360499001981916023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2458d824e0b98b4f9043207e421ba15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerColor
+  ShowTopMostFoldoutHeaderGroup: 1
+  headbandRenderer: {fileID: 199934246711667354}
+  blueMaterial: {fileID: 2100000, guid: 2355ec111b0d2af44afcb2f0adadc898, type: 2}
+  purpleMaterial: {fileID: 2100000, guid: 6e19f0f1b82e36c42bc22c9236c6c30d, type: 2}
+  greenMaterial: {fileID: 2100000, guid: 72005504c52a2b9499584d48cc2f8159, type: 2}
+  yellowMaterial: {fileID: 2100000, guid: a46187843c3b7224ca6597b0932a62eb, type: 2}
