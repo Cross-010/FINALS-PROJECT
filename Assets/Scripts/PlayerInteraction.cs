@@ -9,19 +9,18 @@ public class PlayerInteraction : NetworkBehaviour
     public Transform holdPoint;
 
     public float pickupDistance = 3f;
-    public float throwForce = 10f;
 
     public AudioSource audioSource;
     public AudioClip pickupSound;
-    public AudioClip throwSound;
+    public AudioClip storeSound;
 
     private InputAction interactAction;
-    private InputAction throwAction;
+    private InputAction storeAction;
 
     private ItemController heldItem;
     private ItemController pendingItem;
 
-    private float pendingPickupTime;
+    private PlayerInventory inventory;
 
     public override void OnNetworkSpawn()
     {
@@ -31,52 +30,66 @@ public class PlayerInteraction : NetworkBehaviour
             return;
         }
 
-        interactAction = playerInput.actions["Interact"];
-        throwAction = playerInput.actions["Throw"];
+        if (playerInput == null)
+            playerInput = GetComponent<PlayerInput>();
+
+        inventory = GetComponent<PlayerInventory>();
+
+        if (playerInput == null || playerCamera == null || holdPoint == null || inventory == null)
+        {
+            Debug.LogError("PlayerInteraction is missing a reference!");
+            enabled = false;
+            return;
+        }
+
+        interactAction = playerInput.actions.FindAction("Interact");
+        storeAction = playerInput.actions.FindAction("Store");
+
+        if (interactAction == null || storeAction == null)
+        {
+            Debug.LogError("Interact or Store action was not found!");
+            enabled = false;
+        }
     }
 
     void Update()
     {
-        if (!IsOwner)
+        if (!IsOwner || interactAction == null || storeAction == null)
             return;
 
-        CheckPickupStatus();
+        CheckHeldItem();
 
         if (interactAction.WasPressedThisFrame())
         {
             PickUpItem();
         }
 
-        if (throwAction.WasPressedThisFrame() && heldItem != null)
+        if (storeAction.WasPressedThisFrame() && heldItem != null)
         {
-            ThrowItem();
+            StoreItem();
         }
     }
 
-    void CheckPickupStatus()
+    void CheckHeldItem()
     {
-        if (pendingItem == null)
-            return;
-
-        if (pendingItem.IsHeldBy(OwnerClientId))
+        if (pendingItem != null)
         {
-            heldItem = pendingItem;
-            pendingItem = null;
-
-            if (audioSource != null && pickupSound != null)
+            if (pendingItem.IsHeldBy(OwnerClientId))
             {
-                audioSource.PlayOneShot(pickupSound);
+                heldItem = pendingItem;
+                pendingItem = null;
+
+                if (audioSource != null && pickupSound != null)
+                    audioSource.PlayOneShot(pickupSound);
             }
-        }
-        else if (Time.time - pendingPickupTime > 1f)
-        {
-            pendingItem = null;
+            else if (!pendingItem.IsSpawned)
+            {
+                pendingItem = null;
+            }
         }
 
         if (heldItem != null && !heldItem.IsHeldBy(OwnerClientId))
-        {
             heldItem = null;
-        }
     }
 
     void PickUpItem()
@@ -90,30 +103,33 @@ public class PlayerInteraction : NetworkBehaviour
         {
             ItemController item = hit.collider.GetComponentInParent<ItemController>();
 
-            if (item != null && !item.isHeld)
-            {
-                pendingItem = item;
-                pendingPickupTime = Time.time;
+            if (item == null || !item.IsSpawned)
+                return;
 
-                item.RequestPickupRpc(new NetworkObjectReference(NetworkObject));
-            }
+            pendingItem = item;
+
+            item.RequestPickupRpc(new NetworkObjectReference(NetworkObject));
         }
     }
 
-    void ThrowItem()
+    void StoreItem()
     {
         if (heldItem == null)
             return;
 
-        Vector3 throwDirection = playerCamera.transform.forward;
+        if (!inventory.HasSpace())
+        {
+            Debug.Log("Inventory is full!");
+            return;
+        }
 
-        heldItem.RequestThrowRpc(throwDirection, throwForce);
+        heldItem.RequestStoreRpc(
+            new NetworkObjectReference(NetworkObject)
+        );
 
         heldItem = null;
 
-        if (audioSource != null && throwSound != null)
-        {
-            audioSource.PlayOneShot(throwSound);
-        }
+        if (audioSource != null && storeSound != null)
+            audioSource.PlayOneShot(storeSound);
     }
 }
