@@ -35,9 +35,20 @@ public class PlayerInteraction : NetworkBehaviour
 
         inventory = GetComponent<PlayerInventory>();
 
+        if (playerInput == null)
+            Debug.LogError("PlayerInput is missing!");
+
+        if (playerCamera == null)
+            Debug.LogError("PlayerCamera is missing!");
+
+        if (holdPoint == null)
+            Debug.LogError("HoldPoint is missing!");
+
+        if (inventory == null)
+            Debug.LogError("PlayerInventory is missing!");
+
         if (playerInput == null || playerCamera == null || holdPoint == null || inventory == null)
         {
-            Debug.LogError("PlayerInteraction is missing a reference!");
             enabled = false;
             return;
         }
