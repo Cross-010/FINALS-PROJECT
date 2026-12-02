@@ -2,7 +2,7 @@
 using UnityEngine.AI;
 using Unity.Netcode;
 
-public class SecurityAIController: MonoBehaviour
+public class SecurityAIController : NetworkBehaviour
 {
     public enum AIState
     {
@@ -48,21 +48,27 @@ public class SecurityAIController: MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
         if (agent == null)
         {
             Debug.LogError("NavMeshAgent is missing!");
-            enabled = false;
             return;
         }
 
-        agent.speed = patrolSpeed;
-        agent.stoppingDistance = stoppingDistance;
+        agent.enabled = IsServer;
+
+        if (IsServer)
+        {
+            agent.speed = patrolSpeed;
+            agent.stoppingDistance = stoppingDistance;
+        }
     }
 
     void Update()
     {
+        if (!IsServer) return;
+
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)
             return;
 
@@ -126,8 +132,7 @@ public class SecurityAIController: MonoBehaviour
         agent.speed = patrolSpeed;
         agent.SetDestination(destination.position);
 
-        if (!agent.pathPending &&
-            agent.remainingDistance <= stoppingDistance)
+        if (!agent.pathPending && agent.remainingDistance <= stoppingDistance)
         {
             currentPatrolIndex++;
 
@@ -214,7 +219,8 @@ public class SecurityAIController: MonoBehaviour
 
         foreach (Collider player in nearbyPlayers)
         {
-            float distance = Vector3.Distance(transform.position, player.transform.position);
+            float distance = Vector3.Distance(
+                transform.position, player.transform.position);
 
             if (distance < closestDistance)
             {

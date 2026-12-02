@@ -19,6 +19,9 @@ public class PlayerInteraction : NetworkBehaviour
     private InputAction throwAction;
 
     private ItemController heldItem;
+    private ItemController pendingItem;
+
+    private float pendingPickupTime;
 
     public override void OnNetworkSpawn()
     {
@@ -37,6 +40,8 @@ public class PlayerInteraction : NetworkBehaviour
         if (!IsOwner)
             return;
 
+        CheckPickupStatus();
+
         if (interactAction.WasPressedThisFrame())
         {
             PickUpItem();
@@ -48,9 +53,35 @@ public class PlayerInteraction : NetworkBehaviour
         }
     }
 
+    void CheckPickupStatus()
+    {
+        if (pendingItem == null)
+            return;
+
+        if (pendingItem.IsHeldBy(OwnerClientId))
+        {
+            heldItem = pendingItem;
+            pendingItem = null;
+
+            if (audioSource != null && pickupSound != null)
+            {
+                audioSource.PlayOneShot(pickupSound);
+            }
+        }
+        else if (Time.time - pendingPickupTime > 1f)
+        {
+            pendingItem = null;
+        }
+
+        if (heldItem != null && !heldItem.IsHeldBy(OwnerClientId))
+        {
+            heldItem = null;
+        }
+    }
+
     void PickUpItem()
     {
-        if (heldItem != null)
+        if (heldItem != null || pendingItem != null)
             return;
 
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
@@ -61,22 +92,22 @@ public class PlayerInteraction : NetworkBehaviour
 
             if (item != null && !item.isHeld)
             {
-                heldItem = item;
-                heldItem.PickUp(holdPoint);
+                pendingItem = item;
+                pendingPickupTime = Time.time;
 
-                if (audioSource != null && pickupSound != null)
-                {
-                    audioSource.PlayOneShot(pickupSound);
-                }
+                item.RequestPickupRpc(new NetworkObjectReference(NetworkObject));
             }
         }
     }
 
     void ThrowItem()
     {
+        if (heldItem == null)
+            return;
+
         Vector3 throwDirection = playerCamera.transform.forward;
 
-        heldItem.Throw(throwDirection, throwForce);
+        heldItem.RequestThrowRpc(throwDirection, throwForce);
 
         heldItem = null;
 

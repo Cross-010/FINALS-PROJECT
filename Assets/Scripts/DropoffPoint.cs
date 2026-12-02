@@ -11,9 +11,7 @@ public class DropoffPoint : MonoBehaviour
     {
         Debug.Log("DROP-OFF TRIGGER DETECTED: " + other.name);
 
-        GameObject item = other.attachedRigidbody != null
-            ? other.attachedRigidbody.gameObject
-            : other.gameObject;
+        GameObject item = other.attachedRigidbody != null ? other.attachedRigidbody.gameObject: other.gameObject;
 
         Debug.Log("Detected object: " + item.name);
         Debug.Log("Object tag: " + item.tag);
@@ -24,8 +22,7 @@ public class DropoffPoint : MonoBehaviour
             return;
         }
 
-        if (NetworkManager.Singleton != null &&
-            !NetworkManager.Singleton.IsServer)
+        if (NetworkManager.Singleton != null && !NetworkManager.Singleton.IsServer)
         {
             Debug.Log("Not the server. Ignoring drop-off.");
             return;
@@ -40,6 +37,11 @@ public class DropoffPoint : MonoBehaviour
         Debug.Log("Item accepted! Adding score.");
 
         scoreManager.AddScore();
-        Destroy(item);
+        NetworkObject networkItem = item.GetComponent<NetworkObject>();
+
+        if (networkItem != null && networkItem.IsSpawned)
+        {
+            networkItem.Despawn(true);
+        }
     }
 }

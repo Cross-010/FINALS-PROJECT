@@ -1,65 +1,63 @@
-using TMPro;
-using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Unity.Netcode;
+using TMPro;
 
-public class ScoreManager : MonoBehaviour
+public class ScoreManager : NetworkBehaviour
 {
-    private int score = 0;
     public int requiredQuota = 5;
     public TMP_Text quotaText;
 
-    void Start()
+    private NetworkVariable<int> score = new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private bool gameClearStarted = false;
+
+    public override void OnNetworkSpawn()
+    {
+        score.OnValueChanged += OnScoreChanged;
+        UpdateQuotaUI();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        score.OnValueChanged -= OnScoreChanged;
+    }
+
+    private void OnScoreChanged(int oldValue, int newValue)
     {
         UpdateQuotaUI();
     }
 
     public void AddScore()
     {
-        if (NetworkManager.Singleton == null ||
-        !NetworkManager.Singleton.IsServer)
-            return;
+        if (!IsServer) return;
 
-        score++;
-
-        Debug.Log("SCORE INCREASED: " + score);
+        score.Value++;
 
         UpdateQuotaUI();
 
-        Debug.Log("Current Quota: " + score + "/" + requiredQuota);
-
-        if (QuotaReached())
+        if (score.Value >= requiredQuota && !gameClearStarted)
         {
-            Debug.Log("QUOTA REACHED! GAME CLEAR!");
+            gameClearStarted = true;
 
-            NetworkManager.Singleton.SceneManager.LoadScene(
-                "Game Clear",
-                LoadSceneMode.Single
-            );
-        }
-    }
-
-    public void DecreaseScore()
-    {
-        score = Mathf.Max(0, score - 1);
-        UpdateQuotaUI();
-    }
-
-    void UpdateQuotaUI()
-    {
-        if (quotaText != null)
-        {
-            quotaText.text = score + " / " + requiredQuota;
+            NetworkManager.Singleton.SceneManager.LoadScene("Game Clear", UnityEngine.SceneManagement.LoadSceneMode.Single);
         }
     }
 
     public int GetScore()
     {
-        return score;
+        return score.Value;
     }
 
     public bool QuotaReached()
     {
-        return score >= requiredQuota;
+        return score.Value >= requiredQuota;
+    }
+
+    public void UpdateQuotaUI()
+    {
+        if (quotaText != null)
+        {
+            quotaText.text = score.Value + " / " + requiredQuota;
+        }
     }
 }
