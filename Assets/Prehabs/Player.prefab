@@ -209,13 +209,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2165935643139549278}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03564936, y: 0.044059653, z: -0.0015733244, w: 0.99839145}
-  m_LocalPosition: {x: -0.08, y: 0.54, z: -0.05}
+  m_LocalRotation: {x: -0.014167199, y: 0.044083297, z: 0.00062511256, w: 0.99892724}
+  m_LocalPosition: {x: -0.08, y: 0.365, z: -0.045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8662569871326155532}
-  m_LocalEulerAnglesHint: {x: 4.09, y: 5.054, z: 0}
+  m_LocalEulerAnglesHint: {x: -1.625, y: 5.054, z: 0}
 --- !u!20 &522913575666280910
 Camera:
   m_ObjectHideFlags: 0
@@ -754,7 +754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1568735828
+  GlobalObjectIdHash: 2759960898
   InScenePlacedSourceGlobalObjectIdHash: 2759960898
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
