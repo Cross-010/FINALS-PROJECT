@@ -677,7 +677,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ea589f26473f6624993c9a74459c2994, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.621
+  m_Volume: 0.554
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1001,7 +1001,7 @@ GameObject:
   - component: {fileID: 759174561}
   - component: {fileID: 759174560}
   m_Layer: 5
-  m_Name: Start Button
+  m_Name: Credits Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1024,7 +1024,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -165, y: -18}
+  m_AnchoredPosition: {x: -152, y: -113}
   m_SizeDelta: {x: 120.093, y: 41.788}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &759174560
@@ -1073,7 +1073,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1698331862}
         m_TargetAssemblyTypeName: GameSceneManager, Assembly-CSharp
-        m_MethodName: LoadGame
+        m_MethodName: Credits
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1265,7 +1265,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -163, y: -118}
+  m_AnchoredPosition: {x: -149, y: -28}
   m_SizeDelta: {x: 119.4759, y: 48.2961}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1406185424
@@ -1683,7 +1683,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Start
+  m_text: Credits
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
