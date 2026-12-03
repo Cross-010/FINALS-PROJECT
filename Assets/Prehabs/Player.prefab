@@ -765,7 +765,7 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -790,9 +790,10 @@ MonoBehaviour:
   playerCamera: {fileID: 5103828875363473246}
   holdPoint: {fileID: 2317365756512488063}
   pickupDistance: 3
+  throwForce: 10
   audioSource: {fileID: 449274012633159580}
   pickupSound: {fileID: 8300000, guid: d5b33e03269a4574f8985a888ca6e41d, type: 3}
-  storeSound: {fileID: 8300000, guid: d5b33e03269a4574f8985a888ca6e41d, type: 3}
+  throwSound: {fileID: 8300000, guid: 11ce69f810c3c3d47bb84735f9fed63f, type: 3}
 --- !u!114 &5355631998860523862
 MonoBehaviour:
   m_ObjectHideFlags: 0
