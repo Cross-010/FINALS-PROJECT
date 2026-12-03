@@ -4,11 +4,9 @@ using Unity.Netcode;
 
 public class PlayerMovement : NetworkBehaviour
 {
-    [Header("References")]
     public PlayerInput playerInput;
     public CameraController cameraController;
 
-    [Header("Movement Settings")]
     public float moveSpeed = 5f;
     public float sprintSpeed = 13f;
     public float jumpForce = 8f;
