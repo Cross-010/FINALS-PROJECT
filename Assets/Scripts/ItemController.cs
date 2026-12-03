@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using Unity.Netcode;
 
@@ -5,10 +6,10 @@ public class ItemController : NetworkBehaviour
 {
     private const ulong NoHolder = ulong.MaxValue;
 
-    [Header("Item Settings")]
-    public int itemID = -1;
+    private NetworkVariable<ulong> holderClientId = new NetworkVariable<ulong>(NoHolder, 
+        NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
-    private NetworkVariable<ulong> holderClientId = new NetworkVariable<ulong>(NoHolder, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private Transform currentHoldPoint;
 
     public bool IsHeldBy(ulong clientId)
     {
@@ -17,34 +18,57 @@ public class ItemController : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (!IsServer)
-            return;
+        holderClientId.OnValueChanged += OnHolderChanged;
+    }
 
-        switch (gameObject.name)
+    public override void OnNetworkDespawn()
+    {
+        holderClientId.OnValueChanged -= OnHolderChanged;
+    }
+
+    void OnHolderChanged(ulong oldValue, ulong newValue)
+    {
+        if (newValue == NoHolder)
         {
-            case "Sword":
-                itemID = 0;
-                break;
+            currentHoldPoint = null;
 
-            case "Axe":
-                itemID = 1;
-                break;
+            if (TryGetComponent(out Rigidbody rb))
+            {
+                rb.isKinematic = false;
+                rb.useGravity = true;
+            }
 
-            case "Spear":
-                itemID = 2;
-                break;
+            return;
+        }
 
-            case "Shield":
-                itemID = 3;
-                break;
+        if (NetworkManager.Singleton.LocalClientId == newValue)
+        {
+            NetworkObject playerObject =
+                NetworkManager.Singleton.SpawnManager.GetLocalPlayerObject();
 
-            case "Armor":
-                itemID = 4;
-                break;
+            if (playerObject == null)
+                return;
 
-            default:
-                Debug.LogError("Unknown item name: " + gameObject.name);
-                break;
+            PlayerInteraction interaction =
+                playerObject.GetComponent<PlayerInteraction>();
+
+            if (interaction != null)
+                currentHoldPoint = interaction.holdPoint;
+        }
+
+        if (TryGetComponent(out Rigidbody body))
+        {
+            body.isKinematic = true;
+            body.useGravity = false;
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (currentHoldPoint != null && holderClientId.Value != NoHolder)
+        {
+            transform.position = currentHoldPoint.position;
+            transform.rotation = currentHoldPoint.rotation;
         }
     }
 
@@ -52,9 +76,6 @@ public class ItemController : NetworkBehaviour
     public void RequestPickupRpc(NetworkObjectReference playerReference, RpcParams rpcParams = default)
     {
         if (!IsServer || holderClientId.Value != NoHolder)
-            return;
-
-        if (itemID < 0 || itemID > 4)
             return;
 
         if (!playerReference.TryGet(out NetworkObject playerObject))
@@ -68,34 +89,17 @@ public class ItemController : NetworkBehaviour
         PlayerInteraction interaction =
             playerObject.GetComponent<PlayerInteraction>();
 
-        if (interaction == null || interaction.holdPoint == null)
+        if (interaction == null)
             return;
 
-        float distance = Vector3.Distance(
-            playerObject.transform.position,
-            transform.position
-        );
+        float distance = Vector3.Distance(playerObject.transform.position, transform.position);
 
         if (distance > interaction.pickupDistance + 1f)
             return;
 
         holderClientId.Value = senderID;
 
-        if (!NetworkObject.TrySetParent(playerObject, false))
-        {
-            holderClientId.Value = NoHolder;
-            return;
-        }
-
-        transform.localPosition = playerObject.transform.InverseTransformPoint(interaction.holdPoint.position);
-
-        transform.localRotation =
-            Quaternion.Inverse(playerObject.transform.rotation) *
-            interaction.holdPoint.rotation;
-
-        Rigidbody rb = GetComponent<Rigidbody>();
-
-        if (rb != null)
+        if (TryGetComponent(out Rigidbody rb))
         {
             rb.isKinematic = true;
             rb.useGravity = false;
@@ -103,30 +107,20 @@ public class ItemController : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-    public void RequestStoreRpc(NetworkObjectReference playerReference, RpcParams rpcParams = default)
+    public void RequestThrowRpc(Vector3 direction, float force, RpcParams rpcParams = default)
     {
-        if (!IsServer)
+        if (!IsServer || !IsHeldBy(rpcParams.Receive.SenderClientId))
             return;
 
-        if (!playerReference.TryGet(out NetworkObject playerObject))
-            return;
+        holderClientId.Value = NoHolder;
 
-        ulong senderID = rpcParams.Receive.SenderClientId;
+        if (TryGetComponent(out Rigidbody rb))
+        {
+            rb.isKinematic = false;
+            rb.useGravity = true;
 
-        if (playerObject.OwnerClientId != senderID)
-            return;
-
-        if (holderClientId.Value != senderID)
-            return;
-
-        PlayerInventory inventory =
-            playerObject.GetComponent<PlayerInventory>();
-
-        if (inventory == null || !inventory.HasSpace())
-            return;
-
-        inventory.AddItemServer(itemID);
-
-        NetworkObject.Despawn(true);
+            rb.linearVelocity = Vector3.zero;
+            rb.AddForce(direction.normalized * force, ForceMode.Impulse);
+        }
     }
 }
