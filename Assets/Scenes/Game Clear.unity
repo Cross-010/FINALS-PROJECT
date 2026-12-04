@@ -153,8 +153,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.23488, y: 0.9692}
-  m_SizeDelta: {x: 749.53, y: 425.7831}
+  m_AnchoredPosition: {x: 1.413, y: 0.5842}
+  m_SizeDelta: {x: 1931.1394, y: 1068.3633}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &178138361
 MonoBehaviour:
@@ -415,8 +415,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -151, y: -57}
-  m_SizeDelta: {x: 173.2334, y: 57.5383}
+  m_AnchoredPosition: {x: -387.02838, y: -144.87048}
+  m_SizeDelta: {x: 446.3302, y: 144.3735}
   m_Pivot: {x: 0.5, y: 1.1425539}
 --- !u!114 &445745410
 MonoBehaviour:
@@ -546,8 +546,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0526, y: 66.1791}
-  m_SizeDelta: {x: 434.0879, y: 212.8916}
+  m_AnchoredPosition: {x: 2.1537, y: 164.2071}
+  m_SizeDelta: {x: 1118.4128, y: 534.1816}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &605311840
 MonoBehaviour:
@@ -851,10 +851,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 72
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1067,8 +1067,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 172, y: -94}
-  m_SizeDelta: {x: 166.253, y: 57.5383}
+  m_AnchoredPosition: {x: 445.1705, y: -237.70981}
+  m_SizeDelta: {x: 428.3454, y: 144.3735}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2087090203
 MonoBehaviour:
@@ -1248,10 +1248,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 72
+  m_fontSizeBase: 59.7
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0

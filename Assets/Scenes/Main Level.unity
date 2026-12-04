@@ -506,14 +506,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 214198304}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.75667304, z: -0, w: 0.65379345}
-  m_LocalPosition: {x: 0.69922715, y: 4.77, z: 45.4129}
+  m_LocalRotation: {x: -0, y: -0.70511776, z: -0, w: -0.70909023}
+  m_LocalPosition: {x: 7.96, y: 4.77, z: 45.45}
   m_LocalScale: {x: 1.4447, y: 1.5678, z: 1.3761}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 753802500}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -98.344, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -270.322, z: 0}
 --- !u!54 &214198309
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -687,7 +687,7 @@ MonoBehaviour:
   - {fileID: 256623817}
   - {fileID: 472094986}
   - {fileID: 303083840}
-  searchDuration: 5
+  searchDuration: 9.95
   audioSource: {fileID: 214198311}
   detectionSound: {fileID: 8300000, guid: 250dbe827870b4d42bd351c9d48a80fa, type: 3}
 --- !u!114 &214198313
