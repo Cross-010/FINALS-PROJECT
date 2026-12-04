@@ -677,8 +677,8 @@ MonoBehaviour:
   patrolSpeed: 5.54
   chaseSpeed: 8
   stoppingDistance: 1.5
-  detectionRange: 8.47
-  loseRange: 13
+  detectionRange: 9.27
+  loseRange: 12.8
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -687,7 +687,7 @@ MonoBehaviour:
   - {fileID: 256623817}
   - {fileID: 472094986}
   - {fileID: 303083840}
-  searchDuration: 9.95
+  searchDuration: 15
   audioSource: {fileID: 214198311}
   detectionSound: {fileID: 8300000, guid: 250dbe827870b4d42bd351c9d48a80fa, type: 3}
 --- !u!114 &214198313
@@ -1508,7 +1508,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -33763,8 +33763,8 @@ Transform:
   m_GameObject: {fileID: 1675244254}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.45, y: 2.3015, z: 56.6372}
-  m_LocalScale: {x: 1.0529103, y: 1.9296218, z: 5.9167414}
+  m_LocalPosition: {x: -6.45, y: 2.3015, z: 56.82}
+  m_LocalScale: {x: 1.0529103, y: 1.9296218, z: 8.170029}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 845665502}
@@ -34241,7 +34241,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 4.75, y: 2.3045, z: 56.88}
-  m_LocalScale: {x: 1.0529103, y: 1.8157656, z: 5.326405}
+  m_LocalScale: {x: 1.0529103, y: 1.8157656, z: 8.448011}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 845665502}
