@@ -13,26 +13,20 @@ public class SecurityAIController : NetworkBehaviour
         Search
     }
 
-    [Header("Current State")]
     public AIState currentState = AIState.Patrol;
 
-    [Header("Movement")]
     public float patrolSpeed = 2f;
     public float chaseSpeed = 4f;
     public float stoppingDistance = 1.5f;
 
-    [Header("Player Detection")]
     public float detectionRange = 8f;
     public float loseRange = 15f;
-    public LayerMask playerLayer;
 
-    [Header("Patrol Points")]
+    public LayerMask playerLayer;
     public Transform[] patrolPoints;
 
-    [Header("Search Settings")]
     public float searchDuration = 5f;
 
-    [Header("Detection Sound")]
     public AudioSource audioSource;
     public AudioClip detectionSound;
 
